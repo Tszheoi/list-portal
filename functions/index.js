@@ -2,7 +2,7 @@
 // 环境变量：VIEW_PASSWORD（默认 6966@list）、ADMIN_PASSWORD（默认 6966@List）
 //           ADMIN_SECRET、GITHUB_TOKEN、GITHUB_REPO、GITHUB_BRANCH、GITHUB_FILE
 
-const COOKIE = 'list_sess';
+const COOKIE = 'list_sess_v2';
 const SESSION_DAYS = 7;
 
 // ---------- 工具 ----------
