@@ -289,7 +289,7 @@ export async function onRequest(ctx) {
     if (action === 'login') {
       if (String(body.pw || '') !== c.adminPw) return HTML(LOGIN('密码不对'), 401);
       const token = await makeSession(c.secret, 'admin');
-      const cookie = `${COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
+      const cookie = `${COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax`;
       if (ct.includes('application/json')) return JSONR({ ok: true }, 200, { 'set-cookie': cookie });
       return new Response(null, { status: 303, headers: { location: '/tsz', 'set-cookie': cookie } });
     }

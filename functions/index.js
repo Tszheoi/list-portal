@@ -232,7 +232,7 @@ export async function onRequest(ctx) {
         return new Response(LOGIN('密码不对'), { status: 401, headers: { 'content-type': 'text/html; charset=utf-8' } });
       }
       const token = await makeSession(c.secret, role);
-      const cookie = `${COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
+      const cookie = `${COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax`;
       if (ct.includes('application/json')) {
         return new Response(JSON.stringify({ ok: true, role }), { headers: { 'content-type': 'application/json', 'set-cookie': cookie, 'cache-control': 'no-store' } });
       }
